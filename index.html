@@ -1,0 +1,1517 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Masse du Soleil — Aide pas à pas</title>
+<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,600;1,400&family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #F7F4EE;
+  --bg2: #EFEBE2;
+  --ink: #1C1A16;
+  --ink2: #4A4538;
+  --muted: #8C8474;
+  --sun: #E8880A;
+  --sun-light: #F5B942;
+  --sun-pale: #FDF3DC;
+  --teal: #1A7A6E;
+  --teal-light: #E8F5F3;
+  --red: #C0392B;
+  --red-light: #FDECEA;
+  --blue: #2563A8;
+  --blue-light: #EBF2FB;
+  --border: #D9D2C5;
+  --shadow: 0 2px 12px rgba(28,26,22,0.08);
+  --card: #FFFFFF;
+}
+
+* { margin:0; padding:0; box-sizing:border-box; }
+
+body {
+  font-family: 'DM Sans', sans-serif;
+  background: var(--bg);
+  color: var(--ink);
+  line-height: 1.65;
+}
+
+/* ── HEADER ── */
+header {
+  background: var(--ink);
+  color: #F7F4EE;
+  padding: 2.5rem 2rem 2rem;
+  position: relative;
+  overflow: hidden;
+}
+header::after {
+  content:'';
+  position:absolute; inset:0;
+  background: radial-gradient(ellipse at 80% 50%, rgba(232,136,10,0.18) 0%, transparent 60%);
+  pointer-events:none;
+}
+.header-inner { max-width: 860px; margin: 0 auto; position: relative; z-index:1; }
+.tag {
+  display:inline-block;
+  font-family:'DM Mono',monospace;
+  font-size:0.65rem; letter-spacing:0.18em;
+  color: var(--sun-light);
+  border: 1px solid rgba(245,185,66,0.35);
+  padding: 0.25rem 0.75rem; border-radius:2px;
+  margin-bottom: 0.85rem;
+}
+h1 { font-family:'Lora',serif; font-size:clamp(1.6rem,4vw,2.4rem); font-weight:600; line-height:1.2; }
+h1 span { color: var(--sun-light); font-style:italic; }
+.header-sub { margin-top:0.5rem; color:#B0A898; font-size:0.92rem; font-weight:300; }
+
+/* ── MAIN ── */
+main { max-width: 860px; margin: 0 auto; padding: 2rem 1.5rem 4rem; }
+
+/* ── STEP CARD ── */
+.step {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  margin-bottom: 1.75rem;
+  overflow: hidden;
+  box-shadow: var(--shadow);
+}
+.step-header {
+  display: flex; align-items: center; gap: 1rem;
+  padding: 1.1rem 1.5rem;
+  cursor: pointer;
+  user-select: none;
+  border-bottom: 1px solid transparent;
+  transition: background 0.2s;
+}
+.step-header:hover { background: var(--bg); }
+.step-header.open { border-bottom-color: var(--border); }
+
+.step-num {
+  flex-shrink:0;
+  width:34px; height:34px; border-radius:50%;
+  display:flex; align-items:center; justify-content:center;
+  font-family:'DM Mono',monospace; font-size:0.85rem; font-weight:500;
+  background: var(--sun); color:#fff;
+}
+.step-num.teal { background: var(--teal); }
+.step-num.blue { background: var(--blue); }
+.step-num.red  { background: var(--red); }
+.step-num.final { background: var(--ink); }
+
+.step-title { flex:1; font-weight:600; font-size:1rem; color:var(--ink); }
+.step-sub   { font-size:0.8rem; color:var(--muted); font-weight:400; margin-top:0.1rem; }
+.chevron { font-size:1rem; color:var(--muted); transition:transform 0.3s; }
+.step-header.open .chevron { transform:rotate(180deg); }
+
+.step-body { display:none; padding: 1.5rem; }
+.step-body.open { display:block; }
+
+/* ── TYPOGRAPHY in cards ── */
+.step-body p { margin-bottom: 0.75rem; color: var(--ink2); font-size:0.95rem; }
+.step-body ul { padding-left:1.3rem; margin-bottom:0.75rem; color:var(--ink2); font-size:0.95rem; }
+.step-body li { margin-bottom:0.4rem; }
+h3 {
+  font-family:'DM Mono',monospace; font-size:0.72rem; letter-spacing:0.12em;
+  text-transform:uppercase; color:var(--muted);
+  margin: 1.25rem 0 0.6rem;
+  padding-bottom:0.4rem;
+  border-bottom: 1px solid var(--border);
+}
+h3:first-child { margin-top:0; }
+
+/* ── FORMULA ── */
+.formula {
+  font-family:'DM Mono',monospace; font-size:0.92rem;
+  background: var(--bg2); border: 1px solid var(--border);
+  border-radius:6px; padding: 0.75rem 1.1rem;
+  margin: 0.6rem 0; color: var(--teal);
+  text-align:center; line-height:1.8;
+}
+.formula.highlight { background:var(--sun-pale); border-color:#F5B942; color: #7A4A00; font-size:1.05rem; }
+
+/* ── CALLOUT BOXES ── */
+.box { border-radius:6px; padding:0.9rem 1.1rem; margin: 0.75rem 0; font-size:0.9rem; }
+.box-info  { background:var(--blue-light); border-left:3px solid var(--blue); color:#1A3D6E; }
+.box-tip   { background:var(--teal-light); border-left:3px solid var(--teal); color:#0F4A3E; }
+.box-warn  { background:var(--red-light);  border-left:3px solid var(--red);  color:#7A1A10; }
+.box-sun   { background:var(--sun-pale);   border-left:3px solid var(--sun);  color:#7A4A00; }
+.box-label { font-family:'DM Mono',monospace; font-size:0.68rem; letter-spacing:0.12em; text-transform:uppercase; font-weight:500; margin-bottom:0.35rem; opacity:0.75; }
+.box p, .box ul { margin-bottom:0.4rem; color:inherit; }
+.box ul { padding-left:1.2rem; }
+
+/* ── DATA TABLE ── */
+.data-strip {
+  display:flex; flex-wrap:wrap; gap:0.75rem;
+  background:var(--bg2); border:1px solid var(--border);
+  border-radius:8px; padding:1rem 1.25rem;
+  margin-bottom:1.75rem;
+}
+.data-item { display:flex; flex-direction:column; }
+.data-item .dl { font-family:'DM Mono',monospace; font-size:0.68rem; letter-spacing:0.1em; color:var(--muted); text-transform:uppercase; }
+.data-item .dv { font-family:'DM Mono',monospace; font-size:0.9rem; color:var(--ink); font-weight:500; }
+.data-sep { width:1px; background:var(--border); align-self:stretch; }
+
+/* ── SVG CANVAS AREA ── */
+.canvas-wrap {
+  background: #FAFAF8;
+  border: 1.5px solid var(--border);
+  border-radius: 8px;
+  overflow: hidden;
+  margin: 0.75rem 0 1rem;
+  position: relative;
+}
+.canvas-wrap svg { display:block; width:100%; height:auto; }
+.canvas-caption {
+  font-size:0.78rem; color:var(--muted); text-align:center;
+  padding: 0.4rem; background: var(--bg2);
+  border-top:1px solid var(--border);
+  font-family:'DM Mono',monospace;
+}
+
+/* ── STEP LEGEND ── */
+.legend { display:flex; flex-wrap:wrap; gap:0.6rem 1.2rem; margin: 0.6rem 0 0.9rem; }
+.leg-item { display:flex; align-items:center; gap:0.4rem; font-size:0.82rem; color:var(--ink2); }
+.leg-dot  { width:12px; height:12px; border-radius:50%; flex-shrink:0; }
+.leg-line { width:24px; height:3px; border-radius:2px; flex-shrink:0; }
+
+/* ── CALC TABLE ── */
+.calc-table { width:100%; border-collapse:collapse; font-size:0.88rem; margin:0.5rem 0 0.75rem; }
+.calc-table th { background:var(--bg2); font-weight:500; padding:0.55rem 0.75rem; text-align:left; border:1px solid var(--border); font-family:'DM Mono',monospace; font-size:0.78rem; }
+.calc-table td { padding:0.55rem 0.75rem; border:1px solid var(--border); color:var(--ink2); vertical-align:top; }
+.calc-table td:last-child { font-family:'DM Mono',monospace; font-size:0.85rem; color:var(--teal); }
+
+/* ── RESULT BOX ── */
+.result-box {
+  background: var(--ink);
+  color: #F7F4EE;
+  border-radius:10px;
+  padding: 2rem;
+  text-align:center;
+  margin-top:2rem;
+}
+.result-box .rl { font-family:'DM Mono',monospace; font-size:0.7rem; letter-spacing:0.15em; color: var(--sun-light); margin-bottom:0.75rem; }
+.result-box .rv { font-family:'Lora',serif; font-size:2.2rem; color:var(--sun-light); font-style:italic; margin:0.5rem 0; }
+.result-box p { color:#B0A898; font-size:0.9rem; line-height:1.7; }
+
+/* ── INTERACTIVE TABS ── */
+.tabs { display:flex; gap:0; border-bottom:2px solid var(--border); margin-bottom:1.25rem; }
+.tab {
+  padding:0.55rem 1.1rem; font-size:0.85rem; font-weight:500;
+  border:none; background:none; cursor:pointer; color:var(--muted);
+  border-bottom:2px solid transparent; margin-bottom:-2px;
+  transition:all 0.2s;
+}
+.tab.active { color:var(--sun); border-bottom-color:var(--sun); }
+.tab-panel { display:none; }
+.tab-panel.active { display:block; }
+
+/* ── PRINT HINT ── */
+.print-hint {
+  text-align:center; font-size:0.8rem; color:var(--muted);
+  margin-bottom:1rem; padding:0.5rem;
+  border:1px dashed var(--border); border-radius:6px;
+}
+
+footer {
+  text-align:center; padding:1.5rem; color:var(--muted);
+  font-size:0.78rem; border-top:1px solid var(--border);
+}
+
+/* ── SCORE SYSTEM ── */
+#scorebar {
+  position: sticky; top: 0; z-index: 100;
+  background: var(--ink);
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 0.65rem 1.5rem;
+  box-shadow: 0 2px 12px rgba(0,0,0,0.2);
+}
+#scorebar .sb-label {
+  font-family:'DM Mono',monospace; font-size:0.7rem;
+  letter-spacing:0.12em; color: var(--muted); text-transform:uppercase;
+}
+#score-display {
+  font-family:'DM Mono',monospace; font-size:1.3rem; font-weight:500;
+  color: var(--sun-light); transition: color 0.4s;
+}
+#score-display.hit { color: var(--red); }
+#stars-display {
+  font-size:1.1rem; letter-spacing:0.1em;
+}
+#score-msg {
+  font-size:0.78rem; color:#B0A898; font-style:italic;
+  max-width:220px; text-align:right;
+}
+
+/* ── HINT BUTTON ── */
+.hint-btn {
+  width:100%; text-align:left;
+  background: none; border: 1.5px dashed var(--border);
+  border-radius:6px; padding: 0.65rem 1rem;
+  margin: 0.6rem 0;
+  cursor: pointer;
+  display: flex; align-items: center; gap: 0.6rem;
+  transition: border-color 0.2s, background 0.2s;
+  color: var(--muted);
+  font-family: 'DM Sans', sans-serif; font-size: 0.88rem;
+}
+.hint-btn:hover { border-color: var(--sun); color: var(--sun); background: var(--sun-pale); }
+.hint-btn .hb-icon { font-size:1rem; flex-shrink:0; }
+.hint-btn .hb-text { flex:1; }
+.hint-btn .hb-cost {
+  font-family:'DM Mono',monospace; font-size:0.75rem;
+  background: rgba(232,136,10,0.12); color: var(--sun);
+  border-radius:20px; padding:0.15rem 0.6rem;
+  white-space:nowrap;
+}
+.hint-btn.used {
+  border-style: solid; border-color: var(--border);
+  color: var(--ink2); background: var(--bg2);
+  cursor: default;
+}
+.hint-btn.used .hb-cost { background:rgba(140,132,116,0.15); color:var(--muted); }
+
+.hint-content {
+  display:none;
+  animation: fadeIn 0.3s ease;
+}
+.hint-content.revealed { display:block; }
+@keyframes fadeIn { from{opacity:0;transform:translateY(-4px)} to{opacity:1;transform:translateY(0)} }
+
+/* score flash */
+@keyframes scorePop {
+  0%   { transform:scale(1); }
+  40%  { transform:scale(1.25); }
+  100% { transform:scale(1); }
+}
+.score-pop { animation: scorePop 0.4s ease; }
+
+/* ── SCIENTIFIC INPUT — aspect  2,2 × 10³⁰ ── */
+.sci-input-wrap {
+  background: var(--bg2); border: 1.5px solid var(--border);
+  border-radius: 8px; padding: 1.1rem 1.25rem; margin: 0.75rem 0;
+}
+.sci-input-row {
+  display: flex; align-items: center; gap: 1rem; flex-wrap: wrap;
+}
+.sci-field-group {
+  display: flex; align-items: center; gap: 0; flex-wrap: nowrap;
+  background: white; border: 2px solid var(--border);
+  border-radius: 7px; padding: 0.3rem 0.7rem;
+  font-family: 'DM Mono', monospace; font-size: 1.1rem;
+  transition: border-color 0.2s;
+  box-shadow: inset 0 1px 3px rgba(0,0,0,0.06);
+}
+.sci-field-group:focus-within { border-color: var(--sun); }
+
+.sci-label {
+  font-family: 'DM Mono', monospace; font-size: 0.95rem;
+  color: var(--ink); font-weight: 500; white-space: nowrap;
+  margin-right: 0.75rem;
+}
+/* Digit before comma */
+.sci-d1 {
+  width: 22px; text-align: center;
+  font-family: 'DM Mono', monospace; font-size: 1.1rem;
+  border: none; outline: none; background: transparent;
+  color: var(--ink); padding: 0;
+}
+.sci-comma {
+  font-family: 'DM Mono', monospace; font-size: 1.1rem;
+  color: var(--ink); line-height: 1; padding: 0 1px;
+  pointer-events: none; user-select: none;
+}
+/* Digit after comma */
+.sci-d2 {
+  width: 18px; text-align: center;
+  font-family: 'DM Mono', monospace; font-size: 1.1rem;
+  border: none; outline: none; background: transparent;
+  color: var(--ink); padding: 0;
+}
+.sci-times {
+  font-family: 'DM Mono', monospace; font-size: 1rem;
+  color: var(--ink2); padding: 0 6px;
+  pointer-events: none; user-select: none;
+}
+.sci-ten {
+  font-family: 'DM Mono', monospace; font-size: 1.1rem;
+  color: var(--ink); line-height: 1;
+}
+/* Superscript exponent input */
+.sci-exp-wrap {
+  display: inline-flex; align-items: flex-start;
+  position: relative; top: -0.45em;
+}
+.sci-exponent {
+  width: 30px; text-align: center;
+  font-family: 'DM Mono', monospace; font-size: 0.78rem;
+  border: none; outline: none; background: transparent;
+  color: var(--ink); padding: 0;
+  line-height: 1;
+}
+.sci-unit {
+  font-family: 'DM Mono', monospace; font-size: 0.88rem;
+  color: var(--muted); white-space: nowrap; margin-left: 0.5rem;
+}
+.sci-check-btn {
+  background: var(--ink); color: white; border: none;
+  border-radius: 6px; padding: 0.5rem 1.2rem;
+  font-family: 'DM Sans', sans-serif; font-size: 0.88rem; font-weight: 600;
+  cursor: pointer; transition: background 0.2s; white-space: nowrap;
+}
+.sci-check-btn:hover { background: var(--sun); }
+.sci-check-btn:disabled { background: var(--muted); cursor: default; }
+
+.sci-feedback {
+  margin-top: 0.75rem; font-size: 0.9rem; font-weight: 500;
+  display: none; align-items: center; gap: 0.5rem;
+  padding: 0.65rem 0.9rem; border-radius: 5px; line-height: 1.5;
+}
+.sci-feedback.show { display: flex; }
+.sci-feedback.ok   { background: var(--teal-light); color: var(--teal);  border: 1px solid rgba(26,122,110,0.25); }
+.sci-feedback.warn { background: #FFF8E1;            color: #7A5A00;      border: 1px solid rgba(232,136,10,0.3); }
+.sci-feedback.err  { background: var(--red-light);  color: var(--red);   border: 1px solid rgba(192,57,43,0.25); }
+.sci-feedback.ok::before   { content: '✓ '; font-size: 1.1rem; }
+.sci-feedback.warn::before { content: '≈ '; font-size: 1.1rem; }
+.sci-feedback.err::before  { content: '✗ '; font-size: 1.1rem; }
+
+.sci-field-group.field-ok  { border-color: var(--teal); }
+.sci-field-group.field-err { border-color: var(--red); }
+
+/* Superscript exponent — remove old sup rule */
+sup .sci-exponent { all: unset; }
+
+/* Vector arrow above letter using CSS */
+.vec { display: inline-block; position: relative; padding-top: 0.7em; }
+.vec::before {
+  content: '→';
+  position: absolute;
+  top: 0; left: 50%;
+  transform: translateX(-50%);
+  font-size: 0.65em;
+  line-height: 1;
+  color: inherit;
+  font-style: normal;
+}
+</style>
+</head>
+<body>
+
+<header>
+  <!-- SCORE BAR -->
+  <div id="scorebar">
+    <div>
+      <div class="sb-label">Score</div>
+      <div id="score-display">20 / 20</div>
+    </div>
+    <div id="stars-display">⭐⭐⭐⭐⭐</div>
+    <div id="score-msg">Aucun indice utilisé — parfait !</div>
+  </div>
+  <div class="header-inner" style="padding-top:1.5rem;">
+    <div class="tag">C5 · MOUVEMENT D'UN SYSTÈME</div>
+    <h1>Quelle est la <span>masse du Soleil</span> ?</h1>
+    <p class="header-sub">Aide interactive — chronophotographie · vecteurs vitesse · loi de gravitation</p>
+  </div>
+</header>
+
+<main>
+
+<!-- DATA STRIP -->
+<div class="data-strip">
+  <div class="data-item">
+    <span class="dl">Constante G</span>
+    <span class="dv">6,67 × 10⁻¹¹ N·m²·kg⁻²</span>
+  </div>
+  <div class="data-sep"></div>
+  <div class="data-item">
+    <span class="dl">Intervalle de temps</span>
+    <span class="dv">Δt = 2 semaines</span>
+  </div>
+  <div class="data-sep"></div>
+  <div class="data-item">
+    <span class="dl">Distance Terre–Soleil</span>
+    <span class="dv">d = 1,50 × 10¹¹ m</span>
+  </div>
+  <div class="data-sep"></div>
+  <div class="data-item">
+    <span class="dl">Échelle vitesses</span>
+    <span class="dv">1,0 cm ⟺ 10 km·s⁻¹</span>
+  </div>
+  <div class="data-sep"></div>
+  <div class="data-item">
+    <span class="dl">Échelle distances</span>
+    <span class="dv">d = 1,50 × 10¹¹ m ⟺ 6,6 cm</span>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════
+     ÉTAPE 1 — CHRONOPHOTOGRAPHIE
+════════════════════════════════════════════ -->
+<div class="step">
+  <div class="step-header open" onclick="toggleStep(this)">
+    <div class="step-num">1</div>
+    <div>
+      <div class="step-title">Tracer la chronophotographie</div>
+      <div class="step-sub">Cercle de rayon 10 cm · 26 positions régulièrement espacées</div>
+    </div>
+    <div class="chevron">▾</div>
+  </div>
+  <div class="step-body open">
+
+    <h3>Principe</h3>
+    <p>La Terre décrit une orbite <strong>quasi-circulaire</strong> autour du Soleil. On la modélise par un cercle de rayon 10 cm (qui représente 1,50 × 10¹¹ m). La position de la Terre est repérée toutes les 2 semaines → <strong>26 positions</strong> équiréparties sur le cercle (il y a environ 26 demi-semaines dans une année).</p>
+
+    <div class="tabs">
+      <button class="tab active" onclick="showTab(this,'t1a')">Méthode au rapporteur</button>
+      <button class="tab" onclick="showTab(this,'t1trig')">Méthode trigonométrique</button>
+      <button class="tab" onclick="showTab(this,'t1b')">Schéma de référence</button>
+    </div>
+
+    <div id="t1a" class="tab-panel active">
+      <h3>Comment placer les 26 points — au rapporteur</h3>
+      <div class="formula">360° ÷ 26 ≈ <strong>13,85°</strong> (arrondi à 14°)</div>
+      <ul>
+        <li>Tracer un cercle de rayon exactement <strong>10,0 cm</strong> au compas.</li>
+        <li>Marquer le centre : c'est la position du <strong>Soleil</strong>.</li>
+        <li>Placer le premier point T₀ en haut du cercle (12 h sur un cadran d'horloge).</li>
+        <li>Pointer le rapporteur au centre et avancer de <strong>≈ 14°</strong> dans le sens <em>anti-horaire</em> pour chaque point suivant.</li>
+        <li>Numéroter les points T₀, T₁, T₂, … T₂₅.</li>
+      </ul>
+
+      <button class="hint-btn" onclick="revealHint(this,'hint-1a-1',2)">
+        <span class="hb-icon">💡</span>
+        <span class="hb-text">Indice — Info maths : tangente et rayon</span>
+        <span class="hb-cost">−2 pts</span>
+      </button>
+      <div id="hint-1a-1" class="hint-content">
+        <div class="box box-info">
+          <div class="box-label">Info maths</div>
+          <p>La tangente à un cercle en un point est la droite <strong>perpendiculaire au rayon</strong> en ce point. Elle donne la direction du vecteur vitesse.</p>
+        </div>
+      </div>
+
+      <button class="hint-btn" onclick="revealHint(this,'hint-1a-2',1)">
+        <span class="hb-icon">⚠️</span>
+        <span class="hb-text">Indice — Sens de rotation</span>
+        <span class="hb-cost">−1 pt</span>
+      </button>
+      <div id="hint-1a-2" class="hint-content">
+        <div class="box box-warn">
+          <div class="box-label">Attention</div>
+          <p>Le sens de rotation est <strong>anti-horaire</strong> (sens direct). Les vecteurs vitesse pointent dans le sens du mouvement, tangentiellement au cercle.</p>
+        </div>
+      </div>
+    </div>
+
+    <div id="t1trig" class="tab-panel">
+      <h3>Comment placer les 26 points — méthode trigonométrique (sans rapporteur)</h3>
+      <p>On place un repère <strong>(O ; x, y)</strong> centré sur le Soleil O. Le cercle a pour rayon R = 10,0 cm. Les coordonnées de chaque point Tᵢ sont données par :</p>
+      <div class="formula">
+        xᵢ = R × cos(θᵢ) &nbsp;&nbsp;&nbsp; yᵢ = R × sin(θᵢ)
+      </div>
+      <p>avec l'angle :</p>
+      <div class="formula">
+        θᵢ = 90° + i × (360° / 26) &nbsp;&nbsp;&nbsp; (T₀ placé en haut, sens anti-horaire)
+      </div>
+      <div class="box box-sun">
+        <div class="box-label">Table des coordonnées (R = 10,0 cm)</div>
+        <div style="overflow-x:auto;">
+          <table class="calc-table" style="min-width:420px;">
+            <tr><th>Point</th><th>θᵢ (°)</th><th>x = R·cos θ (cm)</th><th>y = R·sin θ (cm)</th></tr>
+            <tr><td>T₀</td><td>90,0°</td><td>0,0</td><td>+10,0</td></tr>
+            <tr><td>T₁</td><td>103,8°</td><td>−2,4</td><td>+9,7</td></tr>
+            <tr><td>T₂</td><td>117,7°</td><td>−4,6</td><td>+8,9</td></tr>
+            <tr><td>T₃</td><td>131,5°</td><td>−6,6</td><td>+7,5</td></tr>
+            <tr><td>T₄</td><td>145,4°</td><td>−8,2</td><td>+5,8</td></tr>
+            <tr><td>T₅</td><td>159,2°</td><td>−9,3</td><td>+3,6</td></tr>
+            <tr><td>T₆</td><td>173,1°</td><td>−9,9</td><td>+1,2</td></tr>
+            <tr><td>T₇</td><td>186,9°</td><td>−9,9</td><td>−1,2</td></tr>
+            <tr><td>T₈</td><td>200,8°</td><td>−9,3</td><td>−3,6</td></tr>
+            <tr><td>T₉</td><td>214,6°</td><td>−8,2</td><td>−5,8</td></tr>
+            <tr><td>T₁₀</td><td>228,5°</td><td>−6,6</td><td>−7,5</td></tr>
+            <tr><td>T₁₁</td><td>242,3°</td><td>−4,6</td><td>−8,9</td></tr>
+            <tr><td>T₁₂</td><td>256,2°</td><td>−2,4</td><td>−9,7</td></tr>
+            <tr><td>T₁₃</td><td>270,0°</td><td>0,0</td><td>−10,0</td></tr>
+            <tr><td>T₁₄</td><td>283,8°</td><td>+2,4</td><td>−9,7</td></tr>
+            <tr><td>T₁₅</td><td>297,7°</td><td>+4,6</td><td>−8,9</td></tr>
+            <tr><td>T₁₆</td><td>311,5°</td><td>+6,6</td><td>−7,5</td></tr>
+            <tr><td>T₁₇</td><td>325,4°</td><td>+8,2</td><td>−5,8</td></tr>
+            <tr><td>T₁₈</td><td>339,2°</td><td>+9,3</td><td>−3,6</td></tr>
+            <tr><td>T₁₉</td><td>353,1°</td><td>+9,9</td><td>−1,2</td></tr>
+            <tr><td>T₂₀</td><td>6,9°</td><td>+9,9</td><td>+1,2</td></tr>
+            <tr><td>T₂₁</td><td>20,8°</td><td>+9,3</td><td>+3,6</td></tr>
+            <tr><td>T₂₂</td><td>34,6°</td><td>+8,2</td><td>+5,8</td></tr>
+            <tr><td>T₂₃</td><td>48,5°</td><td>+6,6</td><td>+7,5</td></tr>
+            <tr><td>T₂₄</td><td>62,3°</td><td>+4,6</td><td>+8,9</td></tr>
+            <tr><td>T₂₅</td><td>76,2°</td><td>+2,4</td><td>+9,7</td></tr>
+          </table>
+        </div>
+      </div>
+      <button class="hint-btn" onclick="revealHint(this,'hint-1trig-1',2)">
+        <span class="hb-icon">💡</span>
+        <span class="hb-text">Indice — Mode d'emploi : comment reporter les coordonnées</span>
+        <span class="hb-cost">−2 pts</span>
+      </button>
+      <div id="hint-1trig-1" class="hint-content">
+        <div class="box box-info">
+          <div class="box-label">Mode d'emploi</div>
+          <ol style="padding-left:1.3rem; color:#1A3D6E;">
+            <li style="margin-bottom:0.4rem;">Tracer les deux axes x et y sur la feuille, avec O au centre.</li>
+            <li style="margin-bottom:0.4rem;">Pour chaque point Tᵢ, reporter <strong>xᵢ cm</strong> sur l'axe horizontal et <strong>yᵢ cm</strong> sur l'axe vertical, en partant de O, à la règle graduée.</li>
+            <li style="margin-bottom:0.4rem;">Placer le point à l'intersection. Attention aux signes (+ ou −).</li>
+            <li>Tous les points doivent se trouver exactement sur le cercle de rayon 10 cm tracé au compas.</li>
+          </ol>
+        </div>
+      </div>
+
+      <button class="hint-btn" onclick="revealHint(this,'hint-1trig-2',1)">
+        <span class="hb-icon">✅</span>
+        <span class="hb-text">Indice — Comment vérifier chaque point</span>
+        <span class="hb-cost">−1 pt</span>
+      </button>
+      <div id="hint-1trig-2" class="hint-content">
+        <div class="box box-warn">
+          <div class="box-label">Vérification</div>
+          <p>Pour tout point Tᵢ : √(xᵢ² + yᵢ²) doit valoir <strong>10,0 cm</strong>. C'est un bon moyen de détecter une erreur de report.</p>
+        </div>
+      </div>
+    </div>
+
+    <div id="t1b" class="tab-panel">
+      <h3>Schéma de la chronophotographie</h3>
+      <button class="hint-btn" onclick="revealHint(this,'hint-schema-chrono',2)">
+        <span class="hb-icon">🔭</span>
+        <span class="hb-text">Indice — Afficher le schéma de référence</span>
+        <span class="hb-cost">−2 pts</span>
+      </button>
+      <div id="hint-schema-chrono" class="hint-content">
+        <div class="canvas-wrap">
+          <svg id="svgChrono" viewBox="0 0 500 500" xmlns="http://www.w3.org/2000/svg"></svg>
+          <div class="canvas-caption">Chronophotographie — 26 positions de la Terre (rayon = 10 cm → ici 190 px à l'écran)</div>
+        </div>
+      </div>
+      <div class="legend">
+        <div class="leg-item"><div class="leg-dot" style="background:#1A7A6E;"></div> Points T₀ à T₂₅</div>
+        <div class="leg-item"><div class="leg-dot" style="background:#2563A8;"></div> Points T₃, T₄, T₅ (construction)</div>
+        <div class="leg-dot" style="background:#E8880A; width:18px; height:18px; border-radius:50%;"></div><span style="font-size:0.82rem;color:var(--ink2);">Soleil (centre)</span>
+      </div>
+    </div>
+
+  </div><!-- step-body -->
+</div><!-- step -->
+
+<!-- ══════════════════════════════════════════
+     ÉTAPE 2 — VECTEURS VITESSE
+════════════════════════════════════════════ -->
+<div class="step">
+  <div class="step-header" onclick="toggleStep(this)">
+    <div class="step-num teal">2</div>
+    <div>
+      <div class="step-title">Tracer les vecteurs vitesse <span class="vec">v</span>₃ et <span class="vec">v</span>₅</div>
+      <div class="step-sub">En T₃ et T₅, encadrant le point T₄</div>
+    </div>
+    <div class="chevron">▾</div>
+  </div>
+  <div class="step-body">
+
+    <h3>Principe — vecteur vitesse en un point</h3>
+    <p>Le vecteur vitesse en un point Tₙ est <strong>tangent au cercle</strong> en ce point, dans le sens du mouvement (anti-horaire). Sa <strong>norme</strong> est calculée à partir de la distance entre deux positions consécutives et de l'intervalle de temps :</p>
+    <div class="formula">vₙ = distance(Tₙ , Tₙ₊₁) / Δt</div>
+
+    <button class="hint-btn" onclick="revealHint(this,'hint-2-1',2)">
+      <span class="hb-icon">💡</span>
+      <span class="hb-text">Indice — Pourquoi des positions consécutives ?</span>
+      <span class="hb-cost">−2 pts</span>
+    </button>
+    <div id="hint-2-1" class="hint-content">
+      <div class="box box-info">
+        <div class="box-label">Pourquoi des positions consécutives ?</div>
+        <p>On connaît la distance réelle parcourue entre deux instants successifs (Tₙ et Tₙ₊₁) et la durée Δt qui les sépare (2 semaines). La vitesse est donc simplement distance / temps. Pas besoin d'encadrer : on prend <strong>deux points adjacents</strong>.</p>
+      </div>
+    </div>
+
+    <h3>Calcul numérique — vecteur vitesse en T₃ (ou T₄ ou T₅)</h3>
+
+    <button class="hint-btn" onclick="revealHint(this,'hint-2-2',3)">
+      <span class="hb-icon">🔢</span>
+      <span class="hb-text">Indice — Calcul complet de la vitesse</span>
+      <span class="hb-cost">−3 pts</span>
+    </button>
+    <div id="hint-2-2" class="hint-content">
+      <div class="box box-sun">
+        <div class="box-label">Données mesurées sur le schéma (papier)</div>
+        <ul>
+          <li>Distance T₃→T₄ mesurée sur le schéma : <strong>≈ 0,8 cm</strong> (distance entre deux points consécutifs)</li>
+          <li>Échelle des distances : 6,6 cm ⟺ 1,50 × 10¹¹ m</li>
+          <li>Δt = 2 semaines = 2 × 7 × 24 × 3600 = <strong>1,2 × 10⁶ s</strong></li>
+        </ul>
+      </div>
+      <div class="formula">distance réelle T₃T₄ = (0,8 / 6,6) × 1,50 × 10¹¹ ≈ 1,82 × 10¹⁰ m</div>
+      <div class="formula">v₃ = 1,82 × 10¹⁰ / 1,2 × 10⁶ ≈ <strong>3,0 × 10⁴ m·s⁻¹ = 30 km·s⁻¹</strong></div>
+    </div>
+
+    <button class="hint-btn" onclick="revealHint(this,'hint-2-3',1)">
+      <span class="hb-icon">⚠️</span>
+      <span class="hb-text">Indice — Valeur attendue et longueur de la flèche</span>
+      <span class="hb-cost">−1 pt</span>
+    </button>
+    <div id="hint-2-3" class="hint-content">
+      <div class="box box-warn">
+        <div class="box-label">Remarque — valeur attendue</div>
+        <p>La vitesse attendue est v ≈ <strong>3,0 × 10⁴ m·s⁻¹ = 30 km·s⁻¹</strong>. Avec l'échelle 1 cm ⟺ 10 km·s⁻¹ → flèche de <strong>3,0 cm</strong>.</p>
+      </div>
+    </div>
+
+    <h3>Représentation sur le schéma</h3>
+
+    <button class="hint-btn" onclick="revealHint(this,'hint-2-4',2)">
+      <span class="hb-icon">✏️</span>
+      <span class="hb-text">Indice — Méthode de tracé des vecteurs vitesse</span>
+      <span class="hb-cost">−2 pts</span>
+    </button>
+    <div id="hint-2-4" class="hint-content">
+      <div class="box box-tip">
+        <div class="box-label">Méthode de tracé — vecteur vitesse en T₃ et en T₅</div>
+        <ul>
+          <li><strong>Direction :</strong> tangente au cercle en T₃ (perpendiculaire au rayon OT₃), dans le sens anti-horaire.</li>
+          <li><strong>Longueur :</strong> échelle vitesses → 1 cm ⟺ 10 km·s⁻¹ donc v = 30 km·s⁻¹ → <strong>flèche de 3,0 cm</strong>.</li>
+          <li>Tracer de même v⃗₅ en T₅ : même longueur, direction légèrement tournée (la tangente a pivoté d'≈ 14°).</li>
+          <li>Les deux flèches ont la même norme (mouvement uniforme) mais des <strong>directions différentes</strong>.</li>
+        </ul>
+      </div>
+    </div>
+
+    <button class="hint-btn" onclick="revealHint(this,'hint-schema-vitesse',2)">
+      <span class="hb-icon">📐</span>
+      <span class="hb-text">Indice — Afficher le schéma des vecteurs vitesse</span>
+      <span class="hb-cost">−2 pts</span>
+    </button>
+    <div id="hint-schema-vitesse" class="hint-content">
+      <div class="canvas-wrap">
+        <svg id="svgVitesse" viewBox="0 0 500 500" xmlns="http://www.w3.org/2000/svg"></svg>
+        <div class="canvas-caption">Vecteurs vitesse v⃗₃ et v⃗₅ — tangents au cercle en T₃ et T₅, perpendiculaires au rayon (symbole ⊾)</div>
+      </div>
+    </div>
+
+    <h3>Entre ta valeur de la vitesse de la Terre</h3>
+    <p style="font-size:0.88rem;color:var(--ink2);">D'après ta mesure et le calcul, exprime la vitesse en écriture scientifique à 2 chiffres significatifs :</p>
+    <div class="sci-input-wrap" id="wrap-vt">
+      <div class="sci-input-row">
+        <label class="sci-label">v =</label>
+        <div class="sci-field-group" id="fg-vt">
+          <input class="sci-d1" id="vt-d1" type="text" maxlength="1" placeholder="_">
+          <span class="sci-comma">,</span>
+          <input class="sci-d2" id="vt-d2" type="text" maxlength="1" placeholder="_">
+          <span class="sci-times">×</span>
+          <span class="sci-ten">10</span>
+          <span class="sci-exp-wrap"><input class="sci-exponent" id="vt-e" type="text" maxlength="3" placeholder="__"></span>
+        </div>
+        <span class="sci-unit">m·s⁻¹</span>
+        <button class="sci-check-btn" onclick="checkVt()">Vérifier</button>
+      </div>
+      <div class="sci-feedback" id="fb-vt"></div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════
+     ÉTAPE 3 — VECTEUR Δv⃗
+════════════════════════════════════════════ -->
+<div class="step">
+  <div class="step-header" onclick="toggleStep(this)">
+    <div class="step-num blue">3</div>
+    <div>
+      <div class="step-title">Construire le vecteur variation de vitesse Δ<span class="vec">v</span>₄</div>
+      <div class="step-sub">Construction graphique : Δ<span class="vec">v</span> = <span class="vec">v</span>₅ − <span class="vec">v</span>₃</div>
+    </div>
+    <div class="chevron">▾</div>
+  </div>
+  <div class="step-body">
+
+    <h3>Relation vectorielle</h3>
+    <div class="formula">Δ<span class="vec">v</span>₄ = <span class="vec">v</span>₅ − <span class="vec">v</span>₃</div>
+
+    <h3>Construction graphique — les deux vecteurs partent de T₄</h3>
+
+    <button class="hint-btn" onclick="revealHint(this,'hint-3-1',3)">
+      <span class="hb-icon">✏️</span>
+      <span class="hb-text">Indice — Méthode de construction pas à pas</span>
+      <span class="hb-cost">−3 pts</span>
+    </button>
+    <div id="hint-3-1" class="hint-content">
+      <div class="box box-info">
+        <div class="box-label">Méthode — 3 étapes</div>
+        <ol style="padding-left:1.3rem; color:#1A3D6E;">
+          <li style="margin-bottom:0.5rem;"><strong>Tracer v⃗₅ depuis T₄</strong> (rouge) : direction tangente à l'orbite en T₅, longueur 3,0 cm, sens anti-horaire.</li>
+          <li style="margin-bottom:0.5rem;"><strong>Depuis la pointe de v⃗₅, tracer −v⃗₃</strong> (vert) : même longueur que v⃗₃, mais dans le sens <em>opposé</em> à v⃗₃.</li>
+          <li><strong>Δv⃗₄</strong> (bleu) referme le triangle : il part de <strong>T₄</strong> et pointe vers la <strong>pointe de −v⃗₃</strong>. Il doit être orienté vers le Soleil.</li>
+        </ol>
+      </div>
+    </div>
+
+    <button class="hint-btn" onclick="revealHint(this,'hint-3-2',2)">
+      <span class="hb-icon">💡</span>
+      <span class="hb-text">Indice — Rappel de la relation vectorielle</span>
+      <span class="hb-cost">−2 pts</span>
+    </button>
+    <div id="hint-3-2" class="hint-content">
+      <div class="box box-warn">
+        <div class="box-label">Rappel de la relation vectorielle</div>
+        <p style="text-align:center; font-size:1rem; font-weight:700;">Δv⃗₄ = v⃗₅ − v⃗₃</p>
+        <p>Soustraire v⃗₃ de v⃗₅ revient à tracer le vecteur qui va de la pointe de v⃗₃ à la pointe de v⃗₅, les deux ayant la même origine T₄.</p>
+      </div>
+    </div>
+
+    <button class="hint-btn" onclick="revealHint(this,'hint-schema-deltav',3)">
+      <span class="hb-icon">📏</span>
+      <span class="hb-text">Indice — Afficher le schéma de construction de Δv⃗₄</span>
+      <span class="hb-cost">−3 pts</span>
+    </button>
+    <div id="hint-schema-deltav" class="hint-content">
+      <div class="canvas-wrap">
+        <svg id="svgDeltaV" viewBox="0 0 560 560" xmlns="http://www.w3.org/2000/svg"></svg>
+        <div class="canvas-caption">v⃗₅ (rouge) depuis T₄ · −v⃗₃ (vert) depuis la pointe de v⃗₅ · Δv⃗₄ (bleu) referme le triangle → pointe vers le Soleil</div>
+      </div>
+    </div>
+
+    <h3>Résultat attendu — direction de Δv⃗₄</h3>
+
+    <button class="hint-btn" onclick="revealHint(this,'hint-3-3',2)">
+      <span class="hb-icon">🎯</span>
+      <span class="hb-text">Indice — Propriété fondamentale du mouvement circulaire</span>
+      <span class="hb-cost">−2 pts</span>
+    </button>
+    <div id="hint-3-3" class="hint-content">
+      <div class="box box-tip">
+        <div class="box-label">Propriété fondamentale — mouvement circulaire</div>
+        <p>Pour un mouvement <strong>circulaire</strong>, le vecteur variation de vitesse Δv⃗ est toujours dirigé vers le <strong>centre du cercle</strong> (ici le Soleil). C'est la définition même de l'accélération centripète.</p>
+      </div>
+      <div class="box box-info">
+        <div class="box-label">Pourquoi Δv⃗ pointe vers le centre ?</div>
+        <p>Les vecteurs v⃗₃ et v⃗₅ ont la <strong>même norme</strong> mais des <strong>directions légèrement différentes</strong> (≈ 14° d'écart). Leur différence pointe vers l'intérieur du cercle, vers son <strong>centre O</strong>.</p>
+      </div>
+    </div>
+
+    <button class="hint-btn" onclick="revealHint(this,'hint-3-4',1)">
+      <span class="hb-icon">✅</span>
+      <span class="hb-text">Indice — Comment vérifier la direction de Δv⃗₄</span>
+      <span class="hb-cost">−1 pt</span>
+    </button>
+    <div id="hint-3-4" class="hint-content">
+      <div class="box box-warn">
+        <div class="box-label">Vérification sur votre construction</div>
+        <p>Prolonger la flèche Δv⃗₄ : elle doit passer <strong>par le centre du cercle</strong> (position du Soleil). Si ce n'est pas le cas, vérifier le report de v⃗₃ et v⃗₅.</p>
+      </div>
+    </div>
+
+    <h3>Calcul de la norme de Δv⃗₄</h3>
+
+    <button class="hint-btn" onclick="revealHint(this,'hint-3-5',2)">
+      <span class="hb-icon">🔢</span>
+      <span class="hb-text">Indice — Calcul numérique de Δv₄</span>
+      <span class="hb-cost">−2 pts</span>
+    </button>
+    <div id="hint-3-5" class="hint-content">
+      <div class="formula">longueur de Δv⃗₄ mesurée ≈ 0,8 cm</div>
+      <div class="formula">Δv₄ = 0,8 cm × (10 km·s⁻¹ / 1 cm) = <strong>8 km·s⁻¹ = 8 × 10³ m·s⁻¹</strong></div>
+    </div>
+
+    <h3>Entre ta valeur de Δv₄</h3>
+    <p style="font-size:0.88rem;color:var(--ink2);">Mesure la longueur de Δv⃗₄ sur ta construction, applique l'échelle, puis exprime le résultat en écriture scientifique à 2 chiffres significatifs :</p>
+    <div class="sci-input-wrap" id="wrap-dv">
+      <div class="sci-input-row">
+        <label class="sci-label">Δv₄ =</label>
+        <div class="sci-field-group" id="fg-dv">
+          <input class="sci-d1" id="dv-d1" type="text" maxlength="1" placeholder="_">
+          <span class="sci-comma">,</span>
+          <input class="sci-d2" id="dv-d2" type="text" maxlength="1" placeholder="_">
+          <span class="sci-times">×</span>
+          <span class="sci-ten">10</span>
+          <span class="sci-exp-wrap"><input class="sci-exponent" id="dv-e" type="text" maxlength="3" placeholder="__"></span>
+        </div>
+        <span class="sci-unit">m·s⁻¹</span>
+        <button class="sci-check-btn" onclick="checkDv()">Vérifier</button>
+      </div>
+      <div class="sci-feedback" id="fb-dv"></div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════
+     ÉTAPE 4 — FORCE GRAVITATIONNELLE
+════════════════════════════════════════════ -->
+<div class="step">
+  <div class="step-header" onclick="toggleStep(this)">
+    <div class="step-num red">4</div>
+    <div>
+      <div class="step-title">Calculer la force exercée sur la Terre</div>
+      <div class="step-sub">2ᵉ loi de Newton — forme approchée</div>
+    </div>
+    <div class="chevron">▾</div>
+  </div>
+  <div class="step-body">
+
+    <h3>2ᵉ loi de Newton (forme approchée)</h3>
+    <div class="formula">∑<span class="vec">F</span> = m × Δ<span class="vec">v</span> / Δt</div>
+    <p>La seule force extérieure sur la Terre est la <strong>force de gravitation</strong> du Soleil :</p>
+    <div class="formula">F<sub>g</sub>(Soleil/Terre) = m<sub>Terre</sub> × Δv₄ / Δt</div>
+
+    <h3>Caractéristiques de la force gravitationnelle</h3>
+
+    <button class="hint-btn" onclick="revealHint(this,'hint-4-1',2)">
+      <span class="hb-icon">💡</span>
+      <span class="hb-text">Indice — Caractéristiques vectorielles de la force</span>
+      <span class="hb-cost">−2 pts</span>
+    </button>
+    <div id="hint-4-1" class="hint-content">
+      <table class="calc-table">
+        <tr><th>Caractéristique</th><th>Valeur</th></tr>
+        <tr><td>Origine</td><td>Centre de la Terre</td></tr>
+        <tr><td>Direction</td><td>Droite Terre–Soleil</td></tr>
+        <tr><td>Sens</td><td>Vers le Soleil (attractive)</td></tr>
+        <tr><td>Norme</td><td>F = G × m<sub>Terre</sub> × m<sub>Soleil</sub> / d²</td></tr>
+      </table>
+    </div>
+
+    <button class="hint-btn" onclick="revealHint(this,'hint-4-2',1)">
+      <span class="hb-icon">⚠️</span>
+      <span class="hb-text">Indice — Rappel conversions en unités SI</span>
+      <span class="hb-cost">−1 pt</span>
+    </button>
+    <div id="hint-4-2" class="hint-content">
+      <div class="box box-warn">
+        <div class="box-label">Rappel — Unités SI obligatoires</div>
+        <p>Toutes les grandeurs doivent être en <strong>mètres</strong>, <strong>kilogrammes</strong>, <strong>secondes</strong> avant tout calcul numérique.</p>
+        <p>d = 150 × 10⁶ km = 150 × 10⁶ × 10³ m = <strong>1,50 × 10¹¹ m</strong></p>
+        <p>Δt = 2 × 7 × 24 × 3600 = <strong>1,2 × 10⁶ s</strong></p>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════
+     ÉTAPE 5 — MASSE DU SOLEIL
+════════════════════════════════════════════ -->
+<div class="step">
+  <div class="step-header" onclick="toggleStep(this)">
+    <div class="step-num final">★</div>
+    <div>
+      <div class="step-title">Déterminer la masse du Soleil</div>
+      <div class="step-sub">Simplification de m<sub>Terre</sub> — application numérique</div>
+    </div>
+    <div class="chevron">▾</div>
+  </div>
+  <div class="step-body">
+
+    <h3>Mise en équation</h3>
+    <p>On égalise la loi de Newton et la force de gravitation :</p>
+
+    <button class="hint-btn" onclick="revealHint(this,'hint-5-1',3)">
+      <span class="hb-icon">⚖️</span>
+      <span class="hb-text">Indice — Mise en équation et simplification de m<sub>Terre</sub></span>
+      <span class="hb-cost">−3 pts</span>
+    </button>
+    <div id="hint-5-1" class="hint-content">
+      <div class="formula">G × m<sub>Terre</sub> × m<sub>Soleil</sub> / d² = m<sub>Terre</sub> × Δv₄ / Δt</div>
+      <p>La masse de la Terre <strong>se simplifie</strong> des deux membres :</p>
+      <div class="formula">G × m<sub>Soleil</sub> / d² = Δv₄ / Δt</div>
+      <p>On isole m<sub>Soleil</sub> :</p>
+      <div class="formula highlight">m<sub>Soleil</sub> = (Δv₄ / Δt) × d² / G</div>
+    </div>
+
+    <h3>Application numérique</h3>
+
+    <button class="hint-btn" onclick="revealHint(this,'hint-5-2',3)">
+      <span class="hb-icon">🔢</span>
+      <span class="hb-text">Indice — Application numérique complète</span>
+      <span class="hb-cost">−3 pts</span>
+    </button>
+    <div id="hint-5-2" class="hint-content">
+      <table class="calc-table">
+        <tr><th>Grandeur</th><th>Valeur SI</th></tr>
+        <tr><td>Δv₄</td><td>8 × 10³ m·s⁻¹</td></tr>
+        <tr><td>Δt</td><td>1,2 × 10⁶ s</td></tr>
+        <tr><td>d</td><td>1,50 × 10¹¹ m</td></tr>
+        <tr><td>G</td><td>6,67 × 10⁻¹¹ N·m²·kg⁻²</td></tr>
+      </table>
+      <div class="formula">m<sub>Soleil</sub> = (8 × 10³ / 1,2 × 10⁶) × (1,50 × 10¹¹)² / (6,67 × 10⁻¹¹)</div>
+      <div class="formula highlight">m<sub>Soleil</sub> ≈ <strong>2,2 × 10³⁰ kg</strong></div>
+    </div>
+
+    <button class="hint-btn" onclick="revealHint(this,'hint-5-3',1)">
+      <span class="hb-icon">📊</span>
+      <span class="hb-text">Indice — Comparaison avec la valeur tabulée</span>
+      <span class="hb-cost">−1 pt</span>
+    </button>
+    <div id="hint-5-3" class="hint-content">
+      <div class="box box-sun">
+        <div class="box-label">Comparaison avec la valeur tabulée</div>
+        <p>Valeur officielle : m<sub>Soleil</sub> = 1,989 × 10³⁰ kg</p>
+        <p>Notre résultat est du bon ordre de grandeur — les écarts viennent de la mesure graphique de Δv₄.</p>
+      </div>
+    </div>
+
+    <h3>Entre ta valeur de la masse du Soleil</h3>
+    <p style="font-size:0.88rem;color:var(--ink2);">Exprime ton résultat en écriture scientifique à 2 chiffres significatifs :</p>
+    <div class="sci-input-wrap" id="wrap-ms">
+      <div class="sci-input-row">
+        <label class="sci-label">m<sub>Soleil</sub> =</label>
+        <div class="sci-field-group" id="fg-ms">
+          <input class="sci-d1" id="ms-d1" type="text" maxlength="1" placeholder="_">
+          <span class="sci-comma">,</span>
+          <input class="sci-d2" id="ms-d2" type="text" maxlength="1" placeholder="_">
+          <span class="sci-times">×</span>
+          <span class="sci-ten">10</span>
+          <span class="sci-exp-wrap"><input class="sci-exponent" id="ms-e" type="text" maxlength="3" placeholder="__"></span>
+        </div>
+        <span class="sci-unit">kg</span>
+        <button class="sci-check-btn" onclick="checkMs()">Vérifier</button>
+      </div>
+      <div class="sci-feedback" id="fb-ms"></div>
+    </div>
+
+  </div>
+</div>
+
+<!-- CONCLUSION -->
+<div class="result-box">
+  <p>La masse du Soleil est environ <strong>330 000 fois</strong> la masse de la Terre.<br>
+  Cette valeur est obtenue sans aucune mesure directe,<br>uniquement à partir de l'observation du mouvement de la Terre.</p>
+</div>
+
+</main>
+
+<footer>Physique-Chimie · Lycée &nbsp;|&nbsp; C5 Mouvement d'un système &nbsp;|&nbsp; Résolution de problème</footer>
+
+<script>
+/* ─────────────────────────────────────────
+   TOGGLE STEP
+───────────────────────────────────────── */
+function toggleStep(header) {
+  const body = header.nextElementSibling;
+  const isOpen = header.classList.contains('open');
+  header.classList.toggle('open', !isOpen);
+  body.classList.toggle('open', !isOpen);
+}
+
+/* ─────────────────────────────────────────
+   TABS
+───────────────────────────────────────── */
+function showTab(btn, panelId) {
+  const tabs = btn.parentElement.querySelectorAll('.tab');
+  const panels = btn.closest('.step-body').querySelectorAll('.tab-panel');
+  tabs.forEach(t => t.classList.remove('active'));
+  panels.forEach(p => p.classList.remove('active'));
+  btn.classList.add('active');
+  document.getElementById(panelId).classList.add('active');
+}
+
+/* ─────────────────────────────────────────
+   SVG HELPERS
+───────────────────────────────────────── */
+const NS = 'http://www.w3.org/2000/svg';
+function el(tag, attrs, parent) {
+  const e = document.createElementNS(NS, tag);
+  for (const [k,v] of Object.entries(attrs)) e.setAttribute(k, v);
+  if (parent) parent.appendChild(e);
+  return e;
+}
+function arrow(svg, id, color) {
+  let defs = svg.querySelector('defs');
+  if (!defs) { defs = el('defs',{},svg); }
+  const marker = el('marker',{ id, markerWidth:8, markerHeight:8, refX:7, refY:3.5, orient:'auto' }, defs);
+  el('path',{ d:'M0,0 L0,7 L8,3.5 z', fill:color }, marker);
+}
+function line(svg, x1,y1,x2,y2, stroke, sw, markerId) {
+  const attrs = { x1,y1,x2,y2, stroke, 'stroke-width':sw, 'stroke-linecap':'round' };
+  if (markerId) attrs['marker-end'] = `url(#${markerId})`;
+  el('line', attrs, svg);
+}
+function circle(svg,cx,cy,r,fill,stroke,sw) {
+  el('circle',{cx,cy,r,fill,stroke:'stroke'===stroke?'none':stroke,'stroke-width':sw||0},svg);
+}
+function text(svg,x,y,content,attrs) {
+  const t = el('text',{x,y,...attrs},svg);
+  t.textContent = content;
+  return t;
+}
+
+/* ─────────────────────────────────────────
+   ORBIT PARAMETERS
+   cx,cy = centre, R = rayon en px
+   26 points, anti-horaire depuis haut
+───────────────────────────────────────── */
+const CX=250, CY=250, R=190, N=26;
+
+function ptAngle(i) {
+  // T0 en haut (π/2 + π = 3π/2 car SVG y vers le bas)
+  // Anti-horaire = angle décroissant en coord SVG
+  return (3*Math.PI/2) - (2*Math.PI*i/N);
+}
+function pt(i) {
+  const a = ptAngle(i);
+  return { x: CX + R*Math.cos(a), y: CY - R*Math.sin(a) };
+}
+// tangent direction at i (anti-horaire)
+function tangent(i) {
+  const a = ptAngle(i);
+  // anti-horaire tangent: perpendicular to radius, rotated -90° in std coords
+  // radius direction: (cos a, -sin a) in SVG
+  // tangent anti-horaire: (sin a, cos a) in SVG — pointing anti-clockwise
+  return { tx: Math.sin(a), ty: Math.cos(a) };
+}
+
+/* ─────────────────────────────────────────
+   DRAW 1 — CHRONOPHOTOGRAPHIE
+───────────────────────────────────────── */
+(function drawChrono() {
+  const svg = document.getElementById('svgChrono');
+  el('rect',{width:500,height:500,fill:'#FAFAF8'},svg);
+  // orbit circle
+  el('circle',{cx:CX,cy:CY,r:R,fill:'none',stroke:'#D9D2C5','stroke-width':1.5,'stroke-dasharray':'6,4'},svg);
+  // sun glow
+  el('circle',{cx:CX,cy:CY,r:32,fill:'rgba(232,136,10,0.15)'},svg);
+  const sunGrad = (() => {
+    let defs = el('defs',{},svg);
+    const g = el('radialGradient',{id:'sg',cx:'38%',cy:'35%',r:'60%'},defs);
+    el('stop',{'offset':'0%','stop-color':'#FFF8E1'},g);
+    el('stop',{'offset':'55%','stop-color':'#F5B942'},g);
+    el('stop',{'offset':'100%','stop-color':'#E8880A'},g);
+    return g;
+  })();
+  el('circle',{cx:CX,cy:CY,r:24,fill:'url(#sg)'},svg);
+  text(svg,CX,CY+42,'Soleil',{'text-anchor':'middle','font-family':'Lora,serif','font-style':'italic','font-size':14,'fill':'#E8880A'});
+
+  // all 26 points
+  for (let i=0;i<N;i++) {
+    const p=pt(i);
+    const isKey=[3,4,5].includes(i);
+    el('circle',{cx:p.x,cy:p.y,r:isKey?6:4.5,
+      fill:isKey?'#2563A8':'#1A7A6E',
+      stroke:'white','stroke-width':1.5},svg);
+    // label positioning: push outward
+    const a=ptAngle(i);
+    const ox=14*Math.cos(a), oy=-14*Math.sin(a);
+    let anchor='middle';
+    if (Math.cos(a)>0.3) anchor='start';
+    else if (Math.cos(a)<-0.3) anchor='end';
+    text(svg,p.x+ox,p.y+oy+4,`T${i}`,{
+      'text-anchor':anchor,
+      'font-family':'DM Mono,monospace',
+      'font-size': isKey?11:9,
+      'font-weight': isKey?'500':'400',
+      'fill':isKey?'#1A3D6E':'#4A4538'
+    });
+  }
+
+  // axis cross (faint)
+  el('line',{x1:CX-R-20,y1:CY,x2:CX+R+20,y2:CY,stroke:'#D9D2C5','stroke-width':1},svg);
+  el('line',{x1:CX,y1:CY-R-20,x2:CX,y2:CY+R+20,stroke:'#D9D2C5','stroke-width':1},svg);
+})();
+
+/* ─────────────────────────────────────────
+   DRAW 2 — VECTEURS VITESSE v3, v5
+───────────────────────────────────────── */
+(function drawVitesse() {
+  const svg = document.getElementById('svgVitesse');
+  el('rect',{width:500,height:500,fill:'#FAFAF8'},svg);
+  arrow(svg,'av','#2563A8');
+  // orbit
+  el('circle',{cx:CX,cy:CY,r:R,fill:'none',stroke:'#D9D2C5','stroke-width':1.5,'stroke-dasharray':'6,4'},svg);
+  // sun
+  el('circle',{cx:CX,cy:CY,r:24,fill:'url(#sg2)'},svg);
+  (() => {
+    let defs = el('defs',{},svg);
+    const g = el('radialGradient',{id:'sg2',cx:'38%',cy:'35%',r:'60%'},defs);
+    el('stop',{'offset':'0%','stop-color':'#FFF8E1'},g);
+    el('stop',{'offset':'55%','stop-color':'#F5B942'},g);
+    el('stop',{'offset':'100%','stop-color':'#E8880A'},g);
+  })();
+  text(svg,CX,CY+38,'Soleil',{'text-anchor':'middle','font-family':'Lora,serif','font-style':'italic','font-size':13,'fill':'#E8880A'});
+
+  // all points (faded)
+  for (let i=0;i<N;i++) {
+    const p=pt(i);
+    el('circle',{cx:p.x,cy:p.y,r:3.5,fill:'#B0C8B0',stroke:'white','stroke-width':1},svg);
+  }
+
+  const VL = 55; // vector length px (represents 3 cm on paper)
+  [3,4,5].forEach(i => {
+    const p=pt(i);
+    const {tx,ty}=tangent(i);
+    const isKey=i===4;
+    const color = isKey ? '#1A7A6E' : '#2563A8';
+    const sw = isKey ? 2 : 2.5;
+    // radius line (dashed) to show perpendicularity
+    if (!isKey) {
+      el('line',{x1:CX,y1:CY,x2:p.x,y2:p.y,stroke:'#D9D2C5','stroke-width':1,'stroke-dasharray':'4,3'},svg);
+    }
+    // vector
+    el('line',{
+      x1:p.x, y1:p.y,
+      x2:p.x+tx*VL, y2:p.y+ty*VL,
+      stroke:color,'stroke-width':sw,'stroke-linecap':'round','marker-end':`url(#av)`
+    },svg);
+    // point
+    el('circle',{cx:p.x,cy:p.y,r:isKey?5:6,fill:color,stroke:'white','stroke-width':1.5},svg);
+    // label
+    const a=ptAngle(i);
+    const ox=14*Math.cos(a), oy=-14*Math.sin(a);
+    text(svg,p.x+ox,p.y+oy+4,`T${i}`,{'text-anchor':'middle','font-family':'DM Mono,monospace','font-size':11,'font-weight':'500','fill':color});
+    if (!isKey) {
+      text(svg,p.x+tx*VL/2+8,p.y+ty*VL/2,`v⃗${i}`,{'font-family':'DM Sans,sans-serif','font-size':12,'font-weight':'600','fill':color});
+    }
+  });
+
+  // perpendicular symbol at T3 and T5
+  [3,5].forEach(i => {
+    const p=pt(i);
+    const {tx,ty}=tangent(i);
+    // small square symbol
+    const sq=8;
+    const rx_=CX-p.x, ry_=CY-p.y; // radius direction (unnormalized toward sun)
+    const rlen=Math.sqrt(rx_*rx_+ry_*ry_);
+    const rnx=rx_/rlen*sq, rny=ry_/rlen*sq;
+    const tnx=tx*sq, tny=ty*sq;
+    el('polyline',{
+      points:`${p.x+rnx},${p.y+rny} ${p.x+rnx+tnx},${p.y+rny+tny} ${p.x+tnx},${p.y+tny}`,
+      fill:'none',stroke:'#8C8474','stroke-width':1
+    },svg);
+  });
+
+  // legend
+  text(svg,12,482,'v⃗₃, v⃗₅ en bleu — T₄ (point central) en vert',{'font-family':'DM Mono,monospace','font-size':9,'fill':'#8C8474'});
+})();
+
+/* ─────────────────────────────────────────
+   DRAW 3 — CONSTRUCTION Δv⃗₄ en T4
+   Δv⃗₄ = v⃗₅ − v⃗₃
+   • v⃗₃ et v⃗₅ partent TOUS LES DEUX de T₄
+   • Δv⃗₄ va de la pointe de v⃗₃ à la pointe de v⃗₅
+   → pointe vers le centre (Soleil)
+───────────────────────────────────────── */
+(function drawDeltaV() {
+  const svg = document.getElementById('svgDeltaV');
+  svg.setAttribute('viewBox','0 0 560 560');
+
+  el('rect',{width:560,height:560,fill:'#FAFAF8'},svg);
+
+  const defs = el('defs',{},svg);
+  function mkArrow(id,color) {
+    const m = el('marker',{id,markerWidth:8,markerHeight:8,refX:7,refY:3.5,orient:'auto'},defs);
+    el('path',{d:'M0,0 L0,7 L8,3.5 z',fill:color},m);
+  }
+  mkArrow('dav3','#8DB833');   // olive/green like image v_{x-1}
+  mkArrow('dav5','#C0392B');   // red like v_{x+1}
+  mkArrow('davd','#1A9BB5');   // teal like Δv in image
+
+  // Sun gradient
+  const sg = el('radialGradient',{id:'dsg',cx:'38%',cy:'35%',r:'60%'},defs);
+  el('stop',{'offset':'0%','stop-color':'#FFF8E1'},sg);
+  el('stop',{'offset':'55%','stop-color':'#F5B942'},sg);
+  el('stop',{'offset':'100%','stop-color':'#E8880A'},sg);
+
+  const DCX=280, DCY=280, DR=210;
+
+  function dPtAngle(i){ return (3*Math.PI/2)-(2*Math.PI*i/N); }
+  function dPt(i){
+    const a=dPtAngle(i);
+    return {x:DCX+DR*Math.cos(a), y:DCY-DR*Math.sin(a)};
+  }
+  function dTangent(i){
+    const a=dPtAngle(i);
+    return {tx:Math.sin(a), ty:Math.cos(a)};
+  }
+
+  // Orbit circle
+  el('circle',{cx:DCX,cy:DCY,r:DR,fill:'none',stroke:'#D9D2C5','stroke-width':1.5,'stroke-dasharray':'6,4'},svg);
+
+  // All 26 points
+  for(let i=0;i<N;i++){
+    const p=dPt(i);
+    const isKey=[3,4,5].includes(i);
+    el('circle',{cx:p.x,cy:p.y,r:isKey?6:3.5,
+      fill:isKey?'#1C1A16':'#C8C0B4',
+      stroke:'white','stroke-width':isKey?1.5:1},svg);
+    if(isKey){
+      const a=dPtAngle(i);
+      const ox=16*Math.cos(a), oy=-16*Math.sin(a);
+      let anchor='middle';
+      if(Math.cos(a)>0.3) anchor='start';
+      else if(Math.cos(a)<-0.3) anchor='end';
+      text(svg,p.x+ox,p.y+oy+4,`T${i}`,
+        {'text-anchor':anchor,'font-family':'DM Mono,monospace','font-size':13,'font-weight':'600','fill':'#1C1A16'});
+    }
+  }
+
+  // Sun
+  el('circle',{cx:DCX,cy:DCY,r:22,fill:'url(#dsg)'},svg);
+  text(svg,DCX,DCY+36,'Soleil',{'text-anchor':'middle','font-family':'Lora,serif','font-style':'italic','font-size':13,'fill':'#E8880A'});
+
+  const VL = 70; // vector length in px
+
+  const T4 = dPt(4);
+  const {tx:t3x,ty:t3y} = dTangent(3); // direction of v⃗₃
+  const {tx:t5x,ty:t5y} = dTangent(5); // direction of v⃗₅
+
+  // ── Step 1 : v⃗₅ depuis T₄  (rouge)
+  const v5end = {x: T4.x + t5x*VL, y: T4.y + t5y*VL};
+  el('line',{x1:T4.x,y1:T4.y,x2:v5end.x,y2:v5end.y,
+    stroke:'#C0392B','stroke-width':3,'stroke-linecap':'round','marker-end':'url(#dav5)'},svg);
+  text(svg,v5end.x+8,v5end.y-8,'v⃗₅',
+    {'font-family':'DM Sans,sans-serif','font-size':14,'font-weight':'700','fill':'#C0392B'});
+
+  // ── Step 2 : −v⃗₃ depuis la pointe de v⃗₅  (vert, sens OPPOSÉ à v⃗₃)
+  const mv3end = {x: v5end.x - t3x*VL, y: v5end.y - t3y*VL};
+  el('line',{x1:v5end.x,y1:v5end.y,x2:mv3end.x,y2:mv3end.y,
+    stroke:'#8DB833','stroke-width':3,'stroke-linecap':'round','marker-end':'url(#dav3)'},svg);
+  const midMv3 = {x:(v5end.x+mv3end.x)/2, y:(v5end.y+mv3end.y)/2};
+  text(svg,midMv3.x-30,midMv3.y-8,'−v⃗₃',
+    {'font-family':'DM Sans,sans-serif','font-size':14,'font-weight':'700','fill':'#8DB833'});
+
+  // ── Step 3 : Δv⃗₄ — de T₄ vers la pointe de −v⃗₃  (teal)
+  el('line',{x1:T4.x,y1:T4.y,x2:mv3end.x,y2:mv3end.y,
+    stroke:'#1A9BB5','stroke-width':3,'stroke-linecap':'round','marker-end':'url(#davd)'},svg);
+  const midDv = {x:(T4.x+mv3end.x)/2, y:(T4.y+mv3end.y)/2};
+  text(svg,midDv.x+10,midDv.y+4,'Δv⃗₄',
+    {'font-family':'DM Sans,sans-serif','font-size':14,'font-weight':'700','fill':'#1A9BB5'});
+
+  // ── Dashed extension of Δv⃗₄ prolongé vers le Soleil
+  const dvx=mv3end.x-T4.x, dvy=mv3end.y-T4.y;
+  const dvLen=Math.sqrt(dvx*dvx+dvy*dvy)||1;
+  const dvnx=dvx/dvLen, dvny=dvy/dvLen;
+  el('line',{x1:mv3end.x,y1:mv3end.y,
+    x2:mv3end.x+dvnx*90,y2:mv3end.y+dvny*90,
+    stroke:'rgba(26,155,181,0.3)','stroke-width':1.5,'stroke-dasharray':'5,4'},svg);
+
+  // ── Dots
+  el('circle',{cx:T4.x,   cy:T4.y,   r:6,fill:'#1C1A16',stroke:'white','stroke-width':2},svg);
+  el('circle',{cx:v5end.x, cy:v5end.y, r:4,fill:'#C0392B',stroke:'white','stroke-width':1.5},svg);
+  el('circle',{cx:mv3end.x,cy:mv3end.y,r:4,fill:'#8DB833',stroke:'white','stroke-width':1.5},svg);
+
+  // ── Formula
+  const fx=30, fy=510;
+  text(svg,fx,fy,'Δv⃗₄  =  v⃗₅  −  v⃗₃',
+    {'font-family':'DM Sans,sans-serif','font-size':15,'font-weight':'700','fill':'#1C1A16'});
+
+  // ── Legend
+  const ly=540;
+  el('line',{x1:30,y1:ly,x2:55,y2:ly,stroke:'#C0392B','stroke-width':3},svg);
+  text(svg,60,ly+4,'v⃗₅ depuis T₄',{'font-family':'DM Sans,sans-serif','font-size':10,'fill':'#C0392B'});
+
+  el('line',{x1:160,y1:ly,x2:185,y2:ly,stroke:'#8DB833','stroke-width':3},svg);
+  text(svg,190,ly+4,'−v⃗₃ depuis la pointe de v⃗₅',{'font-family':'DM Sans,sans-serif','font-size':10,'fill':'#8DB833'});
+
+  el('line',{x1:375,y1:ly,x2:400,y2:ly,stroke:'#1A9BB5','stroke-width':3},svg);
+  text(svg,405,ly+4,'Δv⃗₄ → Soleil',{'font-family':'DM Sans,sans-serif','font-size':10,'fill':'#1A9BB5'});
+})();
+
+/* ─────────────────────────────────────────
+   SCORE SYSTEM
+   Total = 20 pts. Each hint costs N pts.
+───────────────────────────────────────── */
+const MAX_SCORE = 20;
+let score = MAX_SCORE;
+
+function updateScoreDisplay(cost) {
+  const disp = document.getElementById('score-display');
+  const stars = document.getElementById('stars-display');
+  const msg   = document.getElementById('score-msg');
+
+  disp.textContent = score + ' / ' + MAX_SCORE;
+
+  // flash
+  disp.classList.remove('score-pop','hit');
+  void disp.offsetWidth;
+  disp.classList.add('score-pop');
+  if (cost > 0) {
+    disp.classList.add('hit');
+    setTimeout(()=> disp.classList.remove('hit'), 700);
+  }
+
+  // stars
+  const pct = score / MAX_SCORE;
+  if      (pct >= 0.90) stars.textContent = '⭐⭐⭐⭐⭐';
+  else if (pct >= 0.75) stars.textContent = '⭐⭐⭐⭐☆';
+  else if (pct >= 0.55) stars.textContent = '⭐⭐⭐☆☆';
+  else if (pct >= 0.35) stars.textContent = '⭐⭐☆☆☆';
+  else if (pct >= 0.15) stars.textContent = '⭐☆☆☆☆';
+  else                   stars.textContent = '☆☆☆☆☆';
+
+  // message
+  const msgs = [
+    [20,  'Aucun indice — travail autonome parfait !'],
+    [17,  'Excellent — presque sans aide !'],
+    [13,  'Très bien — quelques coups de pouce.'],
+    [9,   'Bien — tu avances avec de l\'aide.'],
+    [5,   'Courage — continue à chercher !'],
+    [0,   'Les indices t\'ont bien guidé 😊'],
+  ];
+  for (const [threshold, text] of msgs) {
+    if (score >= threshold) { msg.textContent = text; break; }
+  }
+}
+
+function revealHint(btn, contentId, cost) {
+  if (btn.classList.contains('used')) return;
+
+  score = Math.max(0, score - cost);
+
+  btn.classList.add('used');
+  const costEl = btn.querySelector('.hb-cost');
+  costEl.textContent = 'utilisé (−' + cost + ' pt' + (cost > 1 ? 's' : '') + ')';
+  btn.onclick = null;
+
+  document.getElementById(contentId).classList.add('revealed');
+  updateScoreDisplay(cost);
+}
+
+/* ─────────────────────────────────────────
+   SCIENTIFIC NOTATION INPUT VALIDATION
+   Format attendu : mantisse "_,_" (ex: 8,0) × 10 exposant (ex: 3)
+   Tolérance : ±20% sur la valeur numérique
+───────────────────────────────────────── */
+
+// Parse "8,0" or "8.0" → float
+function parseMantissa(s) {
+  return parseFloat(s.replace(',', '.'));
+}
+
+// Parse exponent: "3", "+3", "-3", "30", etc.
+function parseExp(s) {
+  return parseInt(s.trim(), 10);
+}
+
+// Check format: mantissa must be X,Y (one digit before comma, one after)
+function validFormat(mStr, eStr) {
+  const mClean = mStr.trim();
+  const eClean = eStr.trim();
+  // mantissa: digit comma/dot digit  e.g. "8,0" or "2,2"
+  if (!/^\d[,\.]\d$/.test(mClean)) return false;
+  // exponent: optional sign then 1-2 digits
+  if (!/^[+-]?\d{1,2}$/.test(eClean)) return false;
+  return true;
+}
+
+// Compare value to expected with tolerance pct (0–1)
+function inTolerance(val, expected, tol) {
+  return Math.abs(val - expected) / Math.abs(expected) <= tol;
+}
+
+function showFeedback(id, type, msg) {
+  const fb = document.getElementById(id);
+  fb.className = 'sci-feedback show ' + type;
+  fb.textContent = msg; // the ::before pseudo adds the icon
+}
+
+function setBorders(mId, eId, type) {
+  document.getElementById(mId).className = 'sci-mantissa field-' + (type==='ok'?'ok':'err');
+  document.getElementById(eId).className = 'sci-exponent field-' + (type==='ok'?'ok':'err');
+}
+
+// Parse mantissa from two split digit fields
+function getMantissa(d1Id, d2Id) {
+  const d1 = document.getElementById(d1Id).value.trim();
+  const d2 = document.getElementById(d2Id).value.trim();
+  return { str: d1 + ',' + d2, val: parseFloat(d1 + '.' + d2) };
+}
+
+function validFormatNew(d1Id, d2Id, eId) {
+  const d1 = document.getElementById(d1Id).value.trim();
+  const d2 = document.getElementById(d2Id).value.trim();
+  const e  = document.getElementById(eId).value.trim();
+  return /^\d$/.test(d1) && /^\d$/.test(d2) && /^[+-]?\d{1,2}$/.test(e);
+}
+
+function setGroupBorder(fgId, type) {
+  document.getElementById(fgId).className = 'sci-field-group field-' + (type === 'ok' ? 'ok' : 'err');
+}
+
+/* ── Vitesse de la Terre ── 3,0 × 10⁴ m/s */
+function checkVt() {
+  if (!validFormatNew('vt-d1','vt-d2','vt-e')) {
+    showFeedback('fb-vt','err','Remplis chaque case : un chiffre avant la virgule, un après, puis l\'exposant.'); return;
+  }
+  const {str, val: m} = getMantissa('vt-d1','vt-d2');
+  const e = parseExp(document.getElementById('vt-e').value);
+  const val = m * Math.pow(10, e); const expected = 3.0e4;
+  if (m < 1 || m >= 10) { setGroupBorder('fg-vt','err'); showFeedback('fb-vt','err','La mantisse doit être entre 1,0 et 9,9.'); return; }
+  if (inTolerance(val, expected, 0.25)) {
+    setGroupBorder('fg-vt','ok');
+    showFeedback('fb-vt', inTolerance(val,expected,0.07) ? 'ok' : 'warn',
+      inTolerance(val,expected,0.07) ? `v = ${str} × 10${e} m·s⁻¹ — Excellent ! C'est la valeur attendue (30 km·s⁻¹).`
+                                     : `Valeur acceptable. Référence : 3,0 × 10⁴ m·s⁻¹.`);
+  } else {
+    setGroupBorder('fg-vt','err');
+    showFeedback('fb-vt','err', e !== 4 ? `Vérifie l'exposant : la vitesse est de l'ordre de 10⁴ m·s⁻¹.`
+                                         : `Reprends : v = distance(T₃T₄) / Δt avec l'échelle.`);
+  }
+}
+
+/* ── Δv₄ ── 8,0 × 10³ m/s */
+function checkDv() {
+  if (!validFormatNew('dv-d1','dv-d2','dv-e')) {
+    showFeedback('fb-dv','err','Remplis chaque case : un chiffre avant la virgule, un après, puis l\'exposant.'); return;
+  }
+  const {str, val: m} = getMantissa('dv-d1','dv-d2');
+  const e = parseExp(document.getElementById('dv-e').value);
+  const val = m * Math.pow(10, e); const expected = 8e3;
+  if (m < 1 || m >= 10) { setGroupBorder('fg-dv','err'); showFeedback('fb-dv','err','La mantisse doit être entre 1,0 et 9,9.'); return; }
+  if (inTolerance(val, expected, 0.30)) {
+    setGroupBorder('fg-dv','ok');
+    showFeedback('fb-dv', inTolerance(val,expected,0.05) ? 'ok' : 'warn',
+      inTolerance(val,expected,0.05) ? `Δv₄ = ${str} × 10${e} m·s⁻¹ — Excellent !`
+                                     : `Valeur acceptable. Référence : 8,0 × 10³ m·s⁻¹.`);
+  } else {
+    setGroupBorder('fg-dv','err');
+    showFeedback('fb-dv','err', e !== 3 ? `Vérifie l'exposant : Δv₄ est de l'ordre de 10³ m·s⁻¹.`
+                                         : `Vérifie ta mesure et l'échelle 1 cm ⟺ 10 km·s⁻¹.`);
+  }
+}
+
+/* ── Masse du Soleil ── 2,2 × 10³⁰ kg */
+function checkMs() {
+  if (!validFormatNew('ms-d1','ms-d2','ms-e')) {
+    showFeedback('fb-ms','err','Remplis chaque case : un chiffre avant la virgule, un après, puis l\'exposant (ex : 2, 2, 30).'); return;
+  }
+  const {str, val: m} = getMantissa('ms-d1','ms-d2');
+  const e = parseExp(document.getElementById('ms-e').value);
+  const val = m * Math.pow(10, e); const expected = 2.2e30;
+  if (m < 1 || m >= 10) { setGroupBorder('fg-ms','err'); showFeedback('fb-ms','err','La mantisse doit être entre 1,0 et 9,9.'); return; }
+  if (inTolerance(val, expected, 0.40)) {
+    setGroupBorder('fg-ms','ok');
+    showFeedback('fb-ms', inTolerance(val,expected,0.10) ? 'ok' : 'warn',
+      inTolerance(val,expected,0.10) ? `m☉ = ${str} × 10${e} kg — Bravo ! Très proche de la valeur attendue.`
+                                     : `Valeur acceptable. Référence : 2,2 × 10³⁰ kg (officielle : 1,99 × 10³⁰ kg).`);
+  } else {
+    setGroupBorder('fg-ms','err');
+    showFeedback('fb-ms','err', e !== 30 ? `Vérifie l'exposant : la masse du Soleil est de l'ordre de 10³⁰ kg.`
+                                          : `Reprends : m = (Δv/Δt) × d² / G.`);
+  }
+}
+
+// Auto-advance d1 → d2 → exponent
+['vt','dv','ms'].forEach(pfx => {
+  document.getElementById(pfx+'-d1').addEventListener('input', function() {
+    if (/^\d$/.test(this.value)) document.getElementById(pfx+'-d2').focus();
+  });
+  document.getElementById(pfx+'-d2').addEventListener('input', function() {
+    if (/^\d$/.test(this.value)) document.getElementById(pfx+'-e').focus();
+  });
+});
+
+// Enter key
+document.addEventListener('keydown', function(e) {
+  if (e.key !== 'Enter') return;
+  const id = document.activeElement?.id || '';
+  if (id.startsWith('vt-')) checkVt();
+  if (id.startsWith('dv-')) checkDv();
+  if (id.startsWith('ms-')) checkMs();
+});
+
+updateScoreDisplay(0);
+</script>
+</body>
+</html>
